@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  :root[data-theme="emerald"] {
+    --brand-primary: #0f766e;
+    --brand-primary-hover: #0d625c;
+    --brand-secondary: #d97706;
+    --brand-soft-bg: rgba(15, 118, 110, 0.1);
+    --brand-soft-text: #0f5f58;
+    --brand-ring: rgba(15, 118, 110, 0.28);
+    --shell-bg: #eef4f2;
+    --shell-mesh:
+      radial-gradient(at 8% 12%, rgba(13, 148, 136, 0.12) 0px, transparent 44%),
+      radial-gradient(at 92% 8%, rgba(217, 119, 6, 0.11) 0px, transparent 42%),
+      radial-gradient(at 52% 96%, rgba(16, 185, 129, 0.08) 0px, transparent 45%);
+    --surface-rail: #f8fbfa;
+    --hero-bg:
+      radial-gradient(circle at 20% 48%, rgba(245, 158, 11, 0.24), transparent 52%),
+      radial-gradient(circle at 86% 18%, rgba(20, 184, 166, 0.26), transparent 48%),
+      linear-gradient(128deg, #071918 0%, #0b2624 55%, #1c190d 100%);
+    --hero-border: rgba(45, 212, 191, 0.28);
+    --btn-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0e7490 100%);
+    --btn-shadow: 0 10px 24px -10px rgba(15, 118, 110, 0.65);
+    --jarvis-bg:
+      radial-gradient(circle at 84% 50%, rgba(245, 158, 11, 0.18), transparent 52%),
+      linear-gradient(135deg, #071918 0%, #0c2221 100%);
+  }
+
+  .dark,
+  .dark[data-theme="emerald"] {
+    --brand-soft-bg: rgba(45, 212, 191, 0.14);
+    --brand-soft-text: #5eead4;
+    --brand-ring: rgba(45, 212, 191, 0.34);
+    --shell-bg: #071211;
+    --shell-mesh:
+      radial-gradient(at 10% 10%, rgba(13, 148, 136, 0.17) 0px, transparent 44%),
+      radial-gradient(at 92% 6%, rgba(217, 119, 6, 0.13) 0px, transparent 40%);
+    --surface-rail: #0b1817;
+  }
+
+  :root[data-theme="sapphire"] {
+    --brand-primary: #1d4ed8;
+    --brand-primary-hover: #1e40af;
+    --brand-secondary: #d97706;
+    --brand-soft-bg: rgba(29, 78, 216, 0.1);
+    --brand-soft-text: #1e40af;
+    --brand-ring: rgba(37, 99, 235, 0.28);
+    --shell-bg: #eff3fa;
+    --shell-mesh:
+      radial-gradient(at 10% 10%, rgba(37, 99, 235, 0.12) 0px, transparent 44%),
+      radial-gradient(at 90% 10%, rgba(245, 158, 11, 0.11) 0px, transparent 42%),
+      radial-gradient(at 50% 96%, rgba(99, 102, 241, 0.08) 0px, transparent 44%);
+    --surface-rail: #f7f9fd;
+    --hero-bg:
+      radial-gradient(circle at 20% 48%, rgba(245, 158, 11, 0.24), transparent 52%),
+      radial-gradient(circle at 86% 18%, rgba(59, 130, 246, 0.28), transparent 48%),
+      linear-gradient(128deg, #071124 0%, #0d2042 56%, #1e180d 100%);
+    --hero-border: rgba(96, 165, 250, 0.3);
+    --btn-gradient: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #4f46e5 100%);
+    --btn-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.65);
+    --jarvis-bg:
+      radial-gradient(circle at 84% 50%, rgba(96, 165, 250, 0.2), transparent 52%),
+      linear-gradient(135deg, #081225 0%, #0f1f3d 100%);
+  }
+
+  .dark[data-theme="sapphire"] {
+    --brand-soft-bg: rgba(96, 165, 250, 0.15);
+    --brand-soft-text: #93c5fd;
+    --brand-ring: rgba(96, 165, 250, 0.36);
+    --shell-bg: #070d1c;
+    --shell-mesh:
+      radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.18) 0px, transparent 44%),
+      radial-gradient(at 92% 6%, rgba(245, 158, 11, 0.12) 0px, transparent 40%);
+    --surface-rail: #0b1429;
+  }
+
+  :root[data-theme="rosegold"] {
+    --brand-primary: #be185d;
+    --brand-primary-hover: #9d174d;
+    --brand-secondary: #c9823c;
+    --brand-soft-bg: rgba(190, 24, 93, 0.09);
+    --brand-soft-text: #9d174d;
+    --brand-ring: rgba(219, 39, 119, 0.28);
+    --shell-bg: #f8f1f4;
+    --shell-mesh:
+      radial-gradient(at 10% 10%, rgba(219, 39, 119, 0.1) 0px, transparent 44%),
+      radial-gradient(at 90% 8%, rgba(217, 119, 6, 0.12) 0px, transparent 42%),
+      radial-gradient(at 50% 96%, rgba(244, 114, 182, 0.08) 0px, transparent 46%);
+    --surface-rail: #fcf7f9;
+    --hero-bg:
+      radial-gradient(circle at 20% 48%, rgba(245, 158, 11, 0.24), transparent 52%),
+      radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.24), transparent 48%),
+      linear-gradient(128deg, #1b0a14 0%, #2d1122 55%, #23170d 100%);
+    --hero-border: rgba(244, 114, 182, 0.3);
+    --btn-gradient: linear-gradient(135deg, #be185d 0%, #db2777 52%, #b45309 100%);
+    --btn-shadow: 0 10px 24px -10px rgba(190, 24, 93, 0.62);
+    --jarvis-bg:
+      radial-gradient(circle at 84% 50%, rgba(244, 114, 182, 0.18), transparent 52%),
+      linear-gradient(135deg, #1b0a14 0%, #2b1220 100%);
+  }
+
+  .dark[data-theme="rosegold"] {
+    --brand-soft-bg: rgba(244, 114, 182, 0.14);
+    --brand-soft-text: #f9a8d4;
+    --brand-ring: rgba(244, 114, 182, 0.36);
+    --shell-bg: #13080e;
+    --shell-mesh:
+      radial-gradient(at 10% 10%, rgba(219, 39, 119, 0.16) 0px, transparent 44%),
+      radial-gradient(at 92% 6%, rgba(217, 119, 6, 0.12) 0px, transparent 40%);
+    --surface-rail: #1a0c14;
+  }
+
+  :root[data-theme="champagne"] {
+    --brand-primary: #b45309;
+    --brand-primary-hover: #92400e;
+    --brand-secondary: #334155;
+    --brand-soft-bg: rgba(217, 119, 6, 0.11);
+    --brand-soft-text: #92400e;
+    --brand-ring: rgba(217, 119, 6, 0.32);
+    --shell-bg: #f6f3ee;
+    --shell-mesh:
+      radial-gradient(at 8% 12%, rgba(217, 119, 6, 0.1) 0px, transparent 44%),
+      radial-gradient(at 92% 8%, rgba(148, 163, 184, 0.14) 0px, transparent 42%);
+    --surface-rail: #fcfbf8;
+    --hero-bg:
+      radial-gradient(circle at 20% 48%, rgba(217, 119, 6, 0.28), transparent 52%),
+      linear-gradient(128deg, #0b1117 0%, #161d29 56%, #20190c 100%);
+    --hero-border: rgba(245, 158, 11, 0.28);
+    --btn-gradient: linear-gradient(135deg, #b45309 0%, #d97706 65%, #92400e 100%);
+    --btn-shadow: 0 10px 24px -10px rgba(180, 83, 9, 0.62);
+    --jarvis-bg:
+      radial-gradient(circle at 84% 50%, rgba(217, 119, 6, 0.2), transparent 52%),
+      linear-gradient(135deg, #0b1117 0%, #171c24 100%);
+  }
+
+  .dark[data-theme="champagne"] {
+    --brand-soft-bg: rgba(245, 158, 11, 0.14);
+    --brand-soft-text: #fcd34d;
+    --brand-ring: rgba(245, 158, 11, 0.35);
+    --shell-bg: #0b0d12;
+    --shell-mesh:
+      radial-gradient(at 10% 10%, rgba(217, 119, 6, 0.13) 0px, transparent 44%),
+      radial-gradient(at 92% 6%, rgba(100, 116, 139, 0.12) 0px, transparent 40%);
+    --surface-rail: #10141c;
+  }
+
+  html {
+    font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .font-numeric {
+    font-family: 'IBM Plex Mono', 'Vazirmatn', monospace;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.25);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.45);
+  }
+
+  /* Dynamic 2026 Theme Shell & Surface Helpers */
+  .zarban-shell {
+    background-color: var(--shell-bg);
+    background-image: var(--shell-mesh);
+    background-attachment: fixed;
+  }
+  .zarban-rail {
+    background-color: var(--surface-rail);
+  }
+  .zarban-header {
+    background-color: color-mix(in srgb, var(--surface-rail) 88%, transparent);
+  }
+  .zarban-card {
+    background-color: #ffffff;
+  }
+  .dark .zarban-card {
+    background-color: color-mix(in srgb, var(--surface-rail) 94%, #ffffff 6%);
+  }
+  .zarban-nav-active {
+    background-color: var(--brand-soft-bg);
+    color: var(--brand-soft-text);
+    box-shadow: inset -3px 0 0 var(--brand-primary);
+  }
+  .zarban-btn-primary {
+    background-image: var(--btn-gradient);
+    box-shadow: var(--btn-shadow);
+    color: #ffffff;
+    transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+  }
+  .zarban-btn-primary:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+  .zarban-hero {
+    background-image: var(--hero-bg);
+    border-color: var(--hero-border);
+  }
+  .zarban-jarvis-chamber {
+    background-image: var(--jarvis-bg);
+  }
+  .zarban-text-brand {
+    color: var(--brand-soft-text);
+  }
+  .zarban-kpi-emerald {
+    border-top: 2px solid #0d9488;
+  }
+  .zarban-kpi-amber {
+    border-top: 2px solid #d97706;
+  }
+  .zarban-kpi-indigo {
+    border-top: 2px solid #4f46e5;
+  }
+  .zarban-kpi-rose {
+    border-top: 2px solid #db2777;
+  }
+
+  /* 2026 Spatial Depth & Subtle Compositor-Only Motion */
+  .card-3d {
+    transform: perspective(1100px) translateZ(0);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  .card-3d:hover {
+    transform: perspective(1100px) translateY(-3px) translateZ(8px);
+    box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--brand-ring);
+  }
+  .dark .card-3d:hover {
+    box-shadow: 0 22px 46px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--brand-ring);
+  }
+
+  .panel-enter {
+    animation: zarbanPanelIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .jarvis-orb-ring {
+    animation: jarvisSpin 10s linear infinite;
+  }
+  .jarvis-orb-ring-reverse {
+    animation: jarvisSpinReverse 14s linear infinite;
+  }
+  .jarvis-orb-active {
+    animation: jarvisBreathe 2.1s ease-in-out infinite;
+  }
+}
+
+@keyframes zarbanPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jarvisSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes jarvisSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes jarvisBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
